@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="FileMaster - free online file converter, image tools, PDF tools and file utilities.">
+<meta name="theme-color" content="#1769e0">
+<title>FileMaster — Free Online File Converter</title>
+<style>
+:root{--blue:#1769e0;--blue2:#0e4fb5;--ink:#14233b;--muted:#64748b;--bg:#f5f8fd;--line:#e4ebf4;--white:#fff;--green:#12805c;--shadow:0 12px 35px rgba(24,55,98,.08)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Arial,sans-serif}
+a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit}
+.topbar{height:72px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 max(5%,calc((100% - 1180px)/2));position:sticky;top:0;z-index:10}
+.brand{display:flex;align-items:center;gap:10px;font-size:22px;font-weight:800;letter-spacing:-.7px}.brand-mark{width:36px;height:36px;border-radius:11px;background:linear-gradient(135deg,#2583ff,#1052c5);display:grid;place-items:center;color:white;font-weight:900}
+.nav{display:flex;gap:25px;color:#52627a;font-size:14px;font-weight:600}.nav a:hover{color:var(--blue)}
+.hero{background:radial-gradient(circle at 85% 10%,#367fe5 0,transparent 30%),linear-gradient(120deg,#102d58,#174f9e);color:white;padding:76px 20px 72px;text-align:center}
+.hero h1{font-size:clamp(34px,5vw,54px);line-height:1.08;margin:0 0 17px;letter-spacing:-1.8px}.hero p{color:#d9e8ff;font-size:17px;margin:0 auto 27px;max-width:650px}
+.search-wrap{max-width:590px;margin:auto;position:relative}.search{width:100%;height:54px;border:0;border-radius:13px;padding:0 20px 0 48px;box-shadow:0 8px 25px #061b3c40;outline:none}.search-icon{position:absolute;left:17px;top:16px;color:#6c7d96}
+.hero-tags{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin-top:18px;color:#d8e8ff;font-size:12px}.hero-tags span{border:1px solid #ffffff38;border-radius:30px;padding:6px 11px}
+.wrap{max-width:1180px;margin:auto;padding:42px 22px}.section-head{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:22px}.section-head h2{margin:0;font-size:25px;letter-spacing:-.6px}.section-head p{margin:6px 0 0;color:var(--muted);font-size:14px}
+.category-row{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:22px}.chip{border:1px solid var(--line);background:white;border-radius:30px;padding:9px 15px;color:#50617a;font-size:13px;font-weight:650;cursor:pointer}.chip.active,.chip:hover{background:#eaf2ff;border-color:#b9d2ff;color:var(--blue)}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}.tool-card{background:white;border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:0 3px 12px #18345c08;transition:.2s;cursor:pointer;min-height:164px}.tool-card:hover{transform:translateY(-3px);box-shadow:var(--shadow);border-color:#bfd5fa}.tool-icon{width:43px;height:43px;border-radius:12px;background:#edf4ff;display:grid;place-items:center;font-size:22px;margin-bottom:15px}.tool-card h3{margin:0 0 7px;font-size:16px}.tool-card p{margin:0;color:var(--muted);font-size:13px;line-height:1.5}
+.panel{display:none;background:white;border:1px solid var(--line);border-radius:19px;padding:26px;box-shadow:var(--shadow);margin-top:30px;scroll-margin-top:90px}.panel.open{display:block}.panel-head{display:flex;align-items:start;justify-content:space-between;gap:15px;margin-bottom:20px}.panel-head h2{margin:0 0 6px;font-size:23px}.panel-head p{margin:0;color:var(--muted);font-size:13px}.close{border:0;background:#f0f4fa;border-radius:9px;width:35px;height:35px;cursor:pointer;font-size:19px;color:#53647b}
+.field{margin:14px 0}.field label{display:block;font-size:13px;font-weight:700;margin-bottom:7px}.field input[type=file],.field input[type=text],.field input[type=number],.field select,.field textarea{width:100%;border:1px solid #d7e0ec;border-radius:10px;padding:12px;background:white;color:var(--ink);outline-color:#9fc2ff}.field textarea{min-height:125px;resize:vertical}.field input[type=range]{width:100%}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}.btn{border:0;border-radius:10px;background:var(--blue);color:white;font-weight:750;padding:12px 18px;cursor:pointer}.btn:hover{background:var(--blue2)}.btn.secondary{background:#edf3fc;color:#24528e}.btn:disabled{opacity:.5;cursor:not-allowed}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}.status{margin-top:14px;padding:11px 13px;border-radius:9px;background:#f0f7ff;color:#24528e;font-size:13px;display:none;white-space:pre-wrap}.status.show{display:block}.status.error{background:#fff1f0;color:#a22b25}.status.success{background:#ecfdf5;color:#116447}
+.note{background:#fff8e8;border:1px solid #f6e5bb;color:#76531b;border-radius:10px;padding:12px 14px;font-size:12px;line-height:1.5;margin-top:15px}
+.drop{border:1.5px dashed #b9cbe2;background:#f8fbff;border-radius:13px;padding:23px;text-align:center;color:#60738e}
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.feature{padding:22px;background:white;border:1px solid var(--line);border-radius:15px}.feature b{display:block;margin:9px 0}.feature p{font-size:13px;color:var(--muted);line-height:1.55;margin:0}
+footer{background:#102b50;color:#d8e6f9;padding:36px 22px;margin-top:35px}.footer-inner{max-width:1180px;margin:auto;display:flex;justify-content:space-between;gap:25px;flex-wrap:wrap}.footer-inner p{font-size:13px;color:#afc2dd;max-width:470px;line-height:1.6}.footer-links{display:flex;gap:18px;font-size:13px}
+.empty{grid-column:1/-1;color:var(--muted);padding:25px;text-align:center}
+.small{font-size:12px;color:var(--muted)}
+#qrPreview{margin-top:14px}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.features{grid-template-columns:1fr}}
+@media(max-width:560px){.topbar{padding:0 16px;height:64px}.nav{gap:12px;font-size:12px}.nav a:nth-child(3){display:none}.hero{padding:58px 16px}.wrap{padding:32px 15px}.grid{grid-template-columns:1fr 1fr;gap:10px}.tool-card{padding:15px;min-height:155px}.tool-card h3{font-size:14px}.tool-card p{font-size:12px}.panel{padding:18px}.row{grid-template-columns:1fr}.section-head{display:block}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#"><span class="brand-mark">F</span>FileMaster</a>
+  <nav class="nav"><a href="#tools">All tools</a><a href="#how">How it works</a><a href="#about">About</a></nav>
+</header>
+
+<section class="hero">
+  <h1>Convert files.<br>Keep it simple.</h1>
+  <p>Free online tools to convert, resize and organize your files. No account required.</p>
+  <div class="search-wrap"><span class="search-icon">⌕</span><input id="search" class="search" type="search" placeholder="Search a tool, e.g. JPG to PNG..." aria-label="Search tools"></div>
+  <div class="hero-tags"><span>✓ Easy to use</span><span>✓ Works in your browser</span><span>✓ No sign-up</span></div>
+</section>
+
+<main>
+<section class="wrap" id="tools">
+  <div class="section-head"><div><h2>Explore all tools</h2><p>Choose a tool to get started.</p></div><span class="small" id="toolCount"></span></div>
+  <div class="category-row" id="categories">
+    <button class="chip active" data-cat="All">All tools</button>
+    <button class="chip" data-cat="Images">Images</button>
+    <button class="chip" data-cat="PDF">PDF</button>
+    <button class="chip" data-cat="Data">Data</button>
+    <button class="chip" data-cat="Text">Text</button>
+    <button class="chip" data-cat="Utilities">Utilities</button>
+  </div>
+  <div class="grid" id="toolGrid"></div>
+
+  <section class="panel" id="toolPanel" aria-live="polite">
+    <div class="panel-head"><div><h2 id="panelTitle">Tool</h2><p id="panelDesc"></p></div><button class="close" id="closePanel" aria-label="Close tool">×</button></div>
+    <div id="panelBody"></div>
+    <div class="status" id="status"></div>
+  </section>
+</section>
+
+<section class="wrap" id="how">
+  <div class="section-head"><div><h2>How FileMaster works</h2><p>Three simple steps. No complicated setup.</p></div></div>
+  <div class="features">
+    <div class="feature"><div class="tool-icon">📂</div><b>1. Choose your tool</b><p>Find the converter or utility you need from the tool library.</p></div>
+    <div class="feature"><div class="tool-icon">⚙️</div><b>2. Add your file</b><p>Select a file or enter text and choose your preferred output settings.</p></div>
+    <div class="feature"><div class="tool-icon">⬇️</div><b>3. Download result</b><p>Process your file and save the result to your device.</p></div>
+  </div>
+</section>
+<section class="wrap" id="about">
+  <div class="section-head"><div><h2>About FileMaster</h2><p>Useful file tools, made simple.</p></div></div>
+  <p style="max-width:760px;color:#64748b;line-height:1.8">FileMaster is a browser-based file utility starter project. Supported tools process files locally in your browser wherever possible. Some advanced conversions require additional libraries or server-side processing and are not included in this starter release.</p>
+</section>
+</main>
+
+<footer><div class="footer-inner"><div><a class="brand" href="#" style="color:white"><span class="brand-mark">F</span>FileMaster</a><p>Free and simple file tools for everyday tasks. Always review converted files before sharing or relying on them.</p></div><div class="footer-links"><a href="#tools">Tools</a><a href="#how">How it works</a><a href="#about">About</a></div></div></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.2/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+const tools = [
+ {id:'image',cat:'Images',icon:'🖼️',name:'Image converter',desc:'Convert images to PNG, JPG or WebP.'},
+ {id:'compress',cat:'Images',icon:'📦',name:'Image compressor',desc:'Reduce image file size with quality control.'},
+ {id:'resize',cat:'Images',icon:'📐',name:'Image resizer',desc:'Resize images to custom dimensions.'},
+ {id:'pdfcreate',cat:'PDF',icon:'📄',name:'Text to PDF',desc:'Create a PDF document from text.'},
+ {id:'pdfmerge',cat:'PDF',icon:'🗂️',name:'Merge PDF',desc:'Combine multiple PDF files into one.'},
+ {id:'pdfsplit',cat:'PDF',icon:'✂️',name:'Split PDF pages',desc:'Extract a page range into a new PDF.'},
+ {id:'csvjson',cat:'Data',icon:'📊',name:'CSV to JSON',desc:'Convert comma-separated data into JSON.'},
+ {id:'jsoncsv',cat:'Data',icon:'🧾',name:'JSON to CSV',desc:'Convert an array of JSON objects into CSV.'},
+ {id:'base64',cat:'Text',icon:'🔐',name:'Base64 encoder / decoder',desc:'Encode or decode text using Base64.'},
+ {id:'url',cat:'Text',icon:'🔗',name:'URL encoder / decoder',desc:'Encode or decode URL text.'},
+ {id:'word',cat:'Utilities',icon:'🔢',name:'Word counter',desc:'Count words, characters and lines.'},
+ {id:'qr',cat:'Utilities',icon:'▦',name:'QR code generator',desc:'Create and download a QR code.'}
+];
+let activeCategory='All';
+const grid=document.getElementById('toolGrid');
+function renderTools(){
+ const q=document.getElementById('search').value.toLowerCase();
+ const shown=tools.filter(t=>(activeCategory==='All'||t.cat===activeCategory)&&(`${t.name} ${t.desc} ${t.cat}`).toLowerCase().includes(q));
+ grid.innerHTML=shown.length?shown.map(t=>`<article class="tool-card" tabindex="0" role="button" data-id="${t.id}" aria-label="Open ${t.name}"><div class="tool-icon">${t.icon}</div><h3>${t.name}</h3><p>${t.desc}</p></article>`).join(''):'<div class="empty">No tools found. Try another search.</div>';
+ document.getElementById('toolCount').textContent=`${shown.length} tools`;
+}
+renderTools();
+document.getElementById('search').addEventListener('input',renderTools);
+document.getElementById('categories').addEventListener('click',e=>{
+ const b=e.target.closest('button[data-cat]');if(!b)return;
+ activeCategory=b.dataset.cat;
+ document.querySelectorAll('.chip').forEach(x=>x.classList.toggle('active',x===b));
+ renderTools();
+});
+grid.addEventListener('click',e=>{const c=e.target.closest('.tool-card');if(c)openTool(c.dataset.id)});
+grid.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.classList.contains('tool-card')){e.preventDefault();openTool(e.target.dataset.id)}});
+document.getElementById('closePanel').onclick=()=>document.getElementById('toolPanel').classList.remove('open');
+
+function status(msg,type='success'){
+ const s=document.getElementById('status');s.textContent=msg;s.className='status show '+(type==='error'?'error':type==='success'?'success':'');
+}
+function fileField(id,accept,multiple=false){return `<div class="field"><label for="${id}">Select ${multiple?'files':'file'}</label><input id="${id}" type="file" accept="${accept}" ${multiple?'multiple':''}></div>`}
+function textField(id,label,placeholder=''){return `<div class="field"><label for="${id}">${label}</label><textarea id="${id}" placeholder="${placeholder}"></textarea></div>`}
+function openTool(id){
+ const t=tools.find(x=>x.id===id);if(!t)return;
+ document.getElementById('panelTitle').textContent=t.name;
+ document.getElementById('panelDesc').textContent=t.desc;
+ document.getElementById('status').className='status';
+ const body=document.getElementById('panelBody');
+ const views={
+ image:`${fileField('imgFile','image/*')}<div class="row"><div class="field"><label>Output format</label><select id="imgFormat"><option value="image/png">PNG</option><option value="image/jpeg">JPG</option><option value="image/webp">WebP</option></select></div><div class="field"><label>Quality (JPG/WebP)</label><input id="imgQuality" type="range" min="10" max="100" value="85"><span class="small" id="qualityLabel">85%</span></div></div><div class="actions"><button class="btn" onclick="runImage('convert')">Convert & download</button></div>`,
+ compress:`${fileField('imgFile','image/*')}<div class="field"><label>Output quality</label><input id="imgQuality" type="range" min="10" max="95" value="65"><span class="small" id="qualityLabel">65%</span></div><div class="actions"><button class="btn" onclick="runImage('compress')">Compress & download</button></div>`,
+ resize:`${fileField('imgFile','image/*')}<div class="row"><div class="field"><label>Width (px)</label><input id="imgWidth" type="number" min="1" max="10000" placeholder="e.g. 1200"></div><div class="field"><label>Height (px)</label><input id="imgHeight" type="number" min="1" max="10000" placeholder="e.g. 800"></div></div><div class="actions"><button class="btn" onclick="runImage('resize')">Resize & download</button></div>`,
+ pdfcreate:`${textField('pdfText','Text to convert','Type or paste your text here...')}<div class="actions"><button class="btn" onclick="makePdf()">Create PDF</button></div><p class="small">Uses a standard Latin font. For complex Hindi or other scripts, use a PDF workflow with an embedded Unicode font.</p>`,
+ pdfmerge:`${fileField('pdfFiles','.pdf',true)}<div class="actions"><button class="btn" onclick="mergePdf()">Merge PDFs</button></div><div class="note">Select two or more PDF files. Files are processed in the order selected.</div>`,
+ pdfsplit:`${fileField('pdfFile','.pdf')}<div class="row"><div class="field"><label>First page</label><input id="startPage" type="number" min="1" value="1"></div><div class="field"><label>Last page</label><input id="endPage" type="number" min="1" placeholder="e.g. 3"></div></div><div class="actions"><button class="btn" onclick="splitPdf()">Extract pages</button></div>`,
+ csvjson:`${textField('csvInput','CSV data','name,city\\nAva,London\\nNoah,Delhi')}<div class="actions"><button class="btn" onclick="csvToJson()">Convert & download JSON</button></div><p class="small">Supports standard comma-separated rows with quoted fields.</p>`,
+ jsoncsv:`${textField('jsonInput','JSON array','[{"name":"Ava","city":"London"},{"name":"Noah","city":"Delhi"}]')}<div class="actions"><button class="btn" onclick="jsonToCsv()">Convert & download CSV</button></div>`,
+ base64:`${textField('baseInput','Text','Enter text here...')}<div class="actions"><button class="btn" onclick="base64Action('encode')">Encode</button><button class="btn secondary" onclick="base64Action('decode')">Decode</button></div><div class="field"><label>Result</label><textarea id="baseOutput" readonly></textarea></div><button class="btn secondary" onclick="copyText('baseOutput')">Copy result</button>`,
+ url:`${textField('urlInput','Text or URL','Enter text or URL...')}<div class="actions"><button class="btn" onclick="urlAction('encode')">Encode</button><button class="btn secondary" onclick="urlAction('decode')">Decode</button></div><div class="field"><label>Result</label><textarea id="urlOutput" readonly></textarea></div><button class="btn secondary" onclick="copyText('urlOutput')">Copy result</button>`,
+ word:`${textField('wordInput','Your text','Paste or type text here...')}<div class="features" style="margin-top:12px"><div class="feature"><b id="wordCount">0</b><p>Words</p></div><div class="feature"><b id="charCount">0</b><p>Characters</p></div><div class="feature"><b id="lineCount">0</b><p>Lines</p></div></div>`,
+ qr:`<div class="field"><label for="qrText">Text or URL</label><input id="qrText" type="text" placeholder="https://example.com"></div><div class="actions"><button class="btn" onclick="makeQr()">Generate QR code</button><button class="btn secondary" onclick="downloadQr()">Download PNG</button></div><div id="qrPreview"></div>`
+ };
+ body.innerHTML=views[id]||'<p>Tool unavailable.</p>';
+ document.getElementById('toolPanel').classList.add('open');
+ document.getElementById('toolPanel').scrollIntoView({behavior:'smooth',block:'start'});
+ if(id==='word')document.getElementById('wordInput').addEventListener('input',updateWordCount);
+ if(['image','compress'].includes(id))document.getElementById('imgQuality').addEventListener('input',e=>document.getElementById('qualityLabel').textContent=e.target.value+'%');
+}
+function downloadBlob(blob,name){
+ const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);
+}
+function loadImage(file){return new Promise((resolve,reject)=>{const u=URL.createObjectURL(file),im=new Image();im.onload=()=>resolve({im,url:u});im.onerror=()=>{URL.revokeObjectURL(u);reject(new Error('Could not read this image.'))};im.src=u})}
+async function runImage(mode){
+ try{
+ const f=document.getElementById('imgFile').files[0];if(!f)throw Error('Choose an image first.');
+ if(!f.type.startsWith('image/'))throw Error('Please choose a valid image.');
+ const {im,url}=await loadImage(f);
+ let w=im.width,h=im.height;
+ if(mode==='resize'){w=Number(document.getElementById('imgWidth').value);h=Number(document.getElementById('imgHeight').value);if(!w||!h||w<1||h<1||w>10000||h>10000)throw Error('Enter width and height between 1 and 10000 pixels.')}
+ const canvas=document.createElement('canvas');canvas.width=w;canvas.height=h;const ctx=canvas.getContext('2d');
+ const fmt=mode==='compress'?'image/jpeg':(document.getElementById('imgFormat')?.value||'image/png');
+ if(fmt==='image/jpeg'){ctx.fillStyle='#fff';ctx.fillRect(0,0,w,h)}
+ ctx.drawImage(im,0,0,w,h);
+ const quality=(Number(document.getElementById('imgQuality')?.value||85))/100;
+ const blob=await new Promise(resolve=>canvas.toBlob(resolve,fmt,quality));
+ URL.revokeObjectURL(url);if(!blob)throw Error('This format could not be created by your browser.');
+ const ext=fmt.split('/')[1].replace('jpeg','jpg');downloadBlob(blob,`filemaster-${mode}.${ext}`);
+ status(`Done. Original: ${(f.size/1024).toFixed(1)} KB · Output: ${(blob.size/1024).toFixed(1)} KB`,'success');
+ }catch(e){status(e.message,'error')}
+}
+async function makePdf(){
+ try{const text=document.getElementById('pdfText').value;if(!text.trim())throw Error('Enter some text first.');if(!window.jspdf)throw Error('PDF library did not load. Check your internet connection and reload.');
+ const {jsPDF}=window.jspdf;const doc=new jsPDF();const lines=doc.splitTextToSize(text,180);let y=18;
+ lines.forEach(line=>{if(y>280){doc.addPage();y=18}doc.text(line,15,y);y+=7});
+ doc.save('filemaster-document.pdf');status('Your PDF has been created.','success');
+ }catch(e){status(e.message,'error')}
+}
+async function mergePdf(){
+ try{if(!window.PDFLib)throw Error('PDF library did not load.');const files=[...document.getElementById('pdfFiles').files];if(files.length<2)throw Error('Choose at least two PDF files.');
+ const merged=await PDFLib.PDFDocument.create();
+ for(const f of files){if(f.type&&f.type!=='application/pdf'&&!f.name.toLowerCase().endsWith('.pdf'))throw Error('One selected file is not a PDF.');const src=await PDFLib.PDFDocument.load(await f.arrayBuffer());const pages=await merged.copyPages(src,src.getPageIndices());pages.forEach(p=>merged.addPage(p))}
+ downloadBlob(new Blob([await merged.save()],{type:'application/pdf'}),'filemaster-merged.pdf');status(`Merged ${files.length} PDF files.`,'success');
+ }catch(e){status('Could not merge PDFs: '+e.message,'error')}
+}
+async function splitPdf(){
+ try{if(!window.PDFLib)throw Error('PDF library did not load.');const f=document.getElementById('pdfFile').files[0];if(!f)throw Error('Choose a PDF file.');const src=await PDFLib.PDFDocument.load(await f.arrayBuffer());const total=src.getPageCount();const start=Number(document.getElementById('startPage').value);const end=Number(document.getElementById('endPage').value||total);if(start<1||end<start||end>total)throw Error(`Enter a valid range from 1 to ${total}.`);
+ const out=await PDFLib.PDFDocument.create();const pages=await out.copyPages(src,Array.from({length:end-start+1},(_,i)=>start-1+i));pages.forEach(p=>out.addPage(p));downloadBlob(new Blob([await out.save()],{type:'application/pdf'}),`filemaster-pages-${start}-${end}.pdf`);status(`Extracted pages ${start}–${end} of ${total}.`,'success');
+ }catch(e){status('Could not split PDF: '+e.message,'error')}
+}
+// CSV parser supports quoted cells and escaped double quotes.
+function parseCSV(text){
+ const rows=[];let row=[],cell='',quoted=false;
+ for(let i=0;i<text.length;i++){const c=text[i];if(c==='"'){if(quoted&&text[i+1]==='"'){cell+='"';i++}else quoted=!quoted}
+ else if(c===','&&!quoted){row.push(cell);cell=''}
+ else if((c==='\n'||c==='\r')&&!quoted){if(c==='\r'&&text[i+1]==='\n')i++;row.push(cell);if(row.some(x=>x!==''))rows.push(row);row=[];cell=''}
+ else cell+=c}
+ row.push(cell);if(row.some(x=>x!==''))rows.push(row);if(quoted)throw Error('CSV contains an unclosed quote.');return rows;
+}
+function csvToJson(){
+ try{const rows=parseCSV(document.getElementById('csvInput').value.trim());if(rows.length<2)throw Error('Enter a header row and at least one data row.');const headers=rows.shift().map(x=>x.trim());if(headers.some(x=>!x))throw Error('Column headers cannot be empty.');const result=rows.map(r=>Object.fromEntries(headers.map((h,i)=>[h,r[i]??''])));downloadBlob(new Blob([JSON.stringify(result,null,2)],{type:'application/json'}),'filemaster.json');status(`Converted ${result.length} rows.`,'success')}catch(e){status(e.message,'error')}
+}
+function jsonToCsv(){
+ try{const data=JSON.parse(document.getElementById('jsonInput').value);if(!Array.isArray(data)||!data.length||!data.every(x=>x&&typeof x==='object'&&!Array.isArray(x)))throw Error('Enter a non-empty JSON array of objects.');const headers=[...new Set(data.flatMap(x=>Object.keys(x)))];const esc=v=>{let s=typeof v==='object'&&v!==null?JSON.stringify(v):String(v??'');return /[",\r\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s};const csv=[headers.map(esc).join(','),...data.map(o=>headers.map(h=>esc(o[h])).join(','))].join('\r\n');downloadBlob(new Blob([csv],{type:'text/csv;charset=utf-8'}),'filemaster.csv');status(`Converted ${data.length} records.`,'success')}catch(e){status(e.message,'error')}
+}
+function base64Action(mode){try{const s=document.getElementById('baseInput').value;document.getElementById('baseOutput').value=mode==='encode'?btoa(unescape(encodeURIComponent(s))):decodeURIComponent(escape(atob(s.trim())));status('Completed.','success')}catch(e){status('Invalid input for this operation.','error')}}
+function urlAction(mode){try{const s=document.getElementById('urlInput').value;document.getElementById('urlOutput').value=mode==='encode'?encodeURIComponent(s):decodeURIComponent(s);status('Completed.','success')}catch(e){status('Invalid URL-encoded input.','error')}}
+function copyText(id){const el=document.getElementById(id);el.select();navigator.clipboard?.writeText(el.value).then(()=>status('Copied to clipboard.','success')).catch(()=>status('Select and copy the result manually.','error'))}
+function updateWordCount(){const s=document.getElementById('wordInput').value;document.getElementById('wordCount').textContent=(s.trim().match(/\S+/g)||[]).length;document.getElementById('charCount').textContent=s.length;document.getElementById('lineCount').textContent=s? s.split(/\r\n|\r|\n/).length:0}
+function makeQr(){try{if(!window.QRCode)throw Error('QR library did not load.');const text=document.getElementById('qrText').value.trim();if(!text)throw Error('Enter text or a URL.');const box=document.getElementById('qrPreview');box.innerHTML='';new QRCode(box,{text,width:220,height:220,correctLevel:QRCode.CorrectLevel.M});status('QR code generated.','success')}catch(e){status(e.message,'error')}}
+function downloadQr(){const canvas=document.querySelector('#qrPreview canvas');const img=document.querySelector('#qrPreview img');let url;if(canvas)url=canvas.toDataURL('image/png');else if(img)url=img.src;else return status('Generate a QR code first.','error');const a=document.createElement('a');a.href=url;a.download='filemaster-qr.png';a.click()}
+</script>
+</body>
+</html>
